@@ -19,9 +19,10 @@ if __name__ == '__main__' :
 
     sns.countplot(df, x = 'n_count')
 
-    plt.xlabel('#. Subagents', fontsize = 16)
-    plt.ylabel('#. Instructions', fontsize = 16)
-    plt.xticks(rotation = 45, fontsize = 16)
+    plt.xlabel('#. Subagents', fontsize = 20)
+    plt.ylabel('#. Instructions', fontsize = 20)
+    plt.xticks(rotation = 45, fontsize = 20)
+    plt.yticks(fontsize = 20)
 
     output_path = f'{file_dir}/{file_name}.png'
     plt.savefig(output_path)

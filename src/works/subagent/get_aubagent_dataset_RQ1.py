@@ -37,15 +37,18 @@ if __name__ == '__main__' :
 
     plt.figure()
     sns.countplot(subdf, x = 'n_subagents')
-    plt.xlabel('#. Used subagent categories', fontsize = 12)
-    plt.ylabel('#. Repositories', fontsize = 12)
+    plt.xticks(fontsize = 12)
+    plt.yticks(fontsize = 12)
+    plt.xlabel('#. Distinct subagent categories', fontsize = 14)
+    plt.ylabel('#. Repositories', fontsize = 14)
     plt.savefig(f'{file_dir}/dist_repos_by_n_subagents_RQ1.png')
 
     plt.figure()    
     sns.barplot(sum_categories)
     plt.xticks(rotation = 45, ha='right', fontsize = 12)
-    plt.xlabel('Subagent category', fontsize = 12)
-    plt.ylabel('#. Repositories', fontsize = 12)
+    plt.yticks(fontsize = 12)
+    plt.xlabel('Subagent category', fontsize = 14)
+    plt.ylabel('#. Repositories', fontsize = 14)
     plt.tight_layout()
     plt.savefig(f'{file_dir}/dist_repos_by_subagent_categories_RQ1.png')
     

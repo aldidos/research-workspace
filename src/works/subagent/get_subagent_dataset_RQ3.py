@@ -33,32 +33,35 @@ if __name__ == '__main__' :
     inst_freq_mean = sub_file_inst_freq['n_instructions'].mean()
     pd.DataFrame({'name' : ['median', 'mean'], 'value' : [inst_freq_median, inst_freq_mean]}).to_csv(f'{output_dir}/sub_file_inst_freq_median_mean.csv')
     
-    inst_category_freq_suum_index = inst_category_freq_sum.sort_values(ascending = False).index
+    inst_category_freq_sum_index = inst_category_freq_sum.sort_values(ascending = False).index
 
     instruction_counts = sub_file_inst_freq['n_instructions'].value_counts() 
     instruction_counts.loc[0] = 253 ####
     df_instruction_counts = pd.DataFrame({ 'counts' : instruction_counts}, index = instruction_counts.index)
 
     plt.figure(figsize = (18, 10))    
-    plt.xlabel('Instruction', fontsize = 14)
-    plt.ylabel('#. Subagents', fontsize = 14)
-    plt.xticks(fontsize = 14)
+    plt.xlabel('Instruction', fontsize = 20)
+    plt.ylabel('#. Subagents', fontsize = 20)
+    plt.xticks(rotation = 45, ha='right', fontsize = 20)
+    plt.yticks(fontsize = 20)    
+    sns.countplot(df, x = 'ht_category', order = inst_category_freq_sum_index)    
     plt.tight_layout()
-    sns.countplot(df, x = 'ht_category', order = inst_category_freq_suum_index)    
     plt.savefig(f'{output_dir}/inst_dist_RQ3.png')    
 
     plt.figure(figsize = (18, 10))
-    plt.xlabel('#. Instructions', fontsize = 14)
-    plt.ylabel('#. Subagents', fontsize = 14)
-    plt.xticks(fontsize = 14)
+    plt.xlabel('#. Instructions', fontsize = 20)
+    plt.ylabel('#. Subagents', fontsize = 20)
+    plt.xticks(fontsize = 20)
+    plt.yticks(fontsize = 20)
     sns.barplot(df_instruction_counts, x = 'n_instructions', y = 'counts')
     plt.savefig(f'{output_dir}/inst_num_dist_RQ3.png')
 
     plt.figure(figsize = (18, 10))
     sns.countplot(df, x = 'subagent_category', hue = 'ht_category')
-    plt.xlabel('Subagent', fontsize = 14)
-    plt.ylabel('#. Instructions', fontsize = 14)
-    plt.xticks(rotation = 45, ha='right', fontsize = 14)    
+    plt.xlabel('Subagent category', fontsize = 16)
+    plt.ylabel('#. Instructions', fontsize = 16)
+    plt.xticks(rotation = 45, ha='right', fontsize = 16)    
+    plt.yticks(fontsize = 16)
     plt.tight_layout()
     plt.legend(title = 'Instruction', fontsize = 14, title_fontsize = 14)
     plt.savefig(f'{output_dir}/inst_dist_by_subagent_category_RQ3.png')

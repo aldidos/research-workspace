@@ -71,17 +71,18 @@ if __name__ == '__main__' :
     )
 
     plt.xticks(rotation = 45, ha='right', fontsize = font_size)
+    plt.yticks(fontsize = font_size)
     plt.tight_layout()
-    plt.xlabel(xlabel, fontsize=font_size)
-    plt.ylabel(ylabel, fontsize=font_size)    
+    plt.xlabel(xlabel, fontsize=font_size + 2)
+    plt.ylabel(ylabel, fontsize=font_size + 2)    
     plt.legend(title=legend_title, loc = 'upper center', fontsize = font_size, title_fontsize = font_size)
     plt.savefig(output_file_path)
 
     # Distribution of n_words and fre_score    
     x = 'category'
     vars = ['n_words_log', 'fre_score']
-    x_labels = ['Category', 'Category']
-    y_labels = ['# words(log)', 'FRE score']
+    x_labels = ['Subagent category', 'Subagent category']
+    y_labels = ['#. Words(log)', 'FRE score']
     ascendings = [False, True]
 
     for i in range(len(vars)) : 
@@ -90,9 +91,10 @@ if __name__ == '__main__' :
         order = df.groupby(x)[var].median().sort_values(ascending = ascendings[i]).index
         sns.violinplot(data=df, x=x, y=var, order=order) 
 
-        plt.xlabel(x_labels[i], fontsize = font_size)
-        plt.ylabel(y_labels[i], fontsize = font_size)
+        plt.xlabel(x_labels[i], fontsize = font_size + 2)
+        plt.ylabel(y_labels[i], fontsize = font_size + 2)
         plt.xticks(rotation = 45, ha='right', fontsize = font_size)
+        plt.yticks(fontsize = font_size)
         plt.tight_layout()
 
         plt.savefig(f'{file_dir}/{var}_violin.png')

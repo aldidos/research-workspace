@@ -15,25 +15,32 @@ if __name__ == '__main__' :
     contributors_desc = df['contributors'].describe()
     stargazers_desc = df['stargazers'].describe()
 
-    fig, axs = plt.subplots(2, 1)    
-    fig.set_size_inches(16, 10)
-    axs[0].set_title('(a) Contributors', fontsize = 14)
-    axs[1].set_title('(b) Popularity', fontsize = 14)    
-    sns.boxplot(df, x = 'contributors', ax = axs[0]) 
-    sns.boxplot(df, x = 'stargazers', ax = axs[1])
-    axs[0].set_xlabel("")
-    axs[1].set_xlabel("")
-    plt.savefig(f'{work_base_dir}/data/analysis/dataset_stat/n_contributors_popularity_dist.png')
+    size_x = 16
+    size_y = 10
+    
+    plt.figure(figsize = (size_x, size_y)) 
+    plt.xlabel('#. Contributors', fontsize = 20)
+    plt.xticks(fontsize = 18)
+    sns.boxplot(df, x = 'contributors' )
+    plt.savefig(f'{work_base_dir}/data/analysis/dataset_stat/dist-contributor.png')
+
+    plt.figure(figsize = (size_x, size_y))
+    plt.xlabel('#. Popularity', fontsize = 20)
+    plt.xticks(fontsize = 18)
+    sns.boxplot(df, x = 'stargazers' )
+    plt.savefig(f'{work_base_dir}/data/analysis/dataset_stat/dist-popularity.png')
 
     main_language_counts = df['mainLanguage'].value_counts()
     lang_idx = main_language_counts.sort_values(ascending = False).index
     main_language_desc = main_language_counts.describe()    
 
-    plt.figure(figsize = (16, 10))
+    plt.figure(figsize = (size_x, size_y))
     sns.countplot(df, x = 'mainLanguage', order = lang_idx)
-    plt.xlabel('Language', fontsize = 16)
-    plt.ylabel('#. Frequency', fontsize = 16)
-    plt.xticks(fontsize = 14)
+    plt.xlabel('Language', fontsize = 20)
+    plt.ylabel('#. Frequency', fontsize = 20)
+    plt.xticks(rotation=45, ha='right',  fontsize = 18)
+    plt.yticks(fontsize = 18)
+    plt.tight_layout()
     plt.savefig(f'{work_base_dir}/data/analysis/dataset_stat/main_language_counts.png')
 
     contributors_desc.to_csv(f'{work_base_dir}/data/analysis/dataset_stat/contributors_desc.csv')

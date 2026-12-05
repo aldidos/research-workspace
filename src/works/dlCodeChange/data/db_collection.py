@@ -1,0 +1,8 @@
+from src.database.db_conn import mongo_client
+
+db_study_dl_code_change = mongo_client.study_dl_code_change
+
+col_search_repo_result = db_study_dl_code_change.search_repo_result
+col_commits = db_study_dl_code_change.commits
+col_repositories = db_study_dl_code_change.repositories
+col_contributors = db_study_dl_code_change.contributors

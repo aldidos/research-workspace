@@ -6,3 +6,5 @@ col_search_repo_result = db_study_dl_code_change.search_repo_result
 col_commits = db_study_dl_code_change.commits
 col_repositories = db_study_dl_code_change.repositories
 col_contributors = db_study_dl_code_change.contributors
+col_commit_data = db_study_dl_code_change.commit_data
+col_commit_files = db_study_dl_code_change.commit_files

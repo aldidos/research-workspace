@@ -10,6 +10,14 @@ from src.text_processing.strsplitter import StrSplitter
 
 class TextProcFactory : 
 
+    def create_text_procesor(type, *, stop_word_list = None, delimiter = None) : 
+        if type == 'issue-body' : 
+            return TextProcFactory.create_issue_body_proc(stop_word_list) 
+        if type == 'file-name-proc' : 
+            return TextProcFactory.create_file_name_proc(stop_word_list, delimiter) 
+        
+        return TextProcFactory.create_default_proc(stop_word_list) 
+
     def create_default_proc(stop_word_list) : 
         stop_words = set( stopwords.words('english') ).union( stop_word_list )
         methods = [ 

@@ -30,6 +30,7 @@ col_subagent_labeling_reulsts = db_subagent.subagent_labeling_results
 
 col_exp_repos = db_subagent.exp_repos
 col_exp_repositories = db_subagent.exp_repositories
+col_temp_subagent_clusters = db_subagent.temp_subagent_clusters
 
 data_collections = [
     ('col_repositories', col_repositories), 
